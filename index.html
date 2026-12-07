@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Palmer Crew Hub</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Crew Hub">
+<meta name="application-name" content="Crew Hub">
+<meta name="theme-color" content="#051D40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #051D40;
+    --deep: #145DA0;
+    --mist: #B1D4E0;
+    --pale: #EEF6FA;
+    --yellow: #FED714;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--pale);
+    color: var(--navy);
+    font: 18px/1.45 "Open Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 40px; }
+
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: calc(18px + env(safe-area-inset-top)) 16px 20px;
+  }
+  header .wrap { display: flex; align-items: center; gap: 14px; padding-bottom: 0; }
+  header img { width: 64px; height: 64px; border-radius: 16px; background: var(--white); flex: none; }
+  header h1 { font: 700 24px/1.15 Merriweather, Georgia, serif; margin: 0; }
+  header p { margin: 4px 0 0; font-size: 16px; opacity: .85; }
+
+  .tiles { display: grid; gap: 12px; margin-top: 18px; }
+  .tile {
+    display: flex; align-items: center; gap: 14px;
+    min-height: 84px; padding: 16px 18px;
+    background: var(--white); border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(5,29,64,.12);
+    border: 2px solid transparent;
+  }
+  .tile:active { border-color: var(--deep); }
+  .tile .icon {
+    flex: none; width: 48px; height: 48px; border-radius: 12px;
+    display: grid; place-items: center; background: var(--pale);
+  }
+  .tile .icon svg { width: 28px; height: 28px; stroke: var(--deep); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tile strong { display: block; font-size: 20px; line-height: 1.2; }
+  .tile span { display: block; font-size: 16px; color: #3a4a63; margin-top: 2px; }
+  .tile.cta { background: var(--yellow); }
+  .tile.cta .icon { background: rgba(255,255,255,.55); }
+  .tile.cta .icon svg { stroke: var(--navy); }
+  .tile.cta span { color: var(--navy); }
+
+  h2 {
+    font: 700 15px/1 "Open Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--deep); margin: 30px 0 10px;
+  }
+  .card { background: var(--white); border-radius: 14px; padding: 14px 18px; }
+  ol { margin: 0; padding-left: 22px; }
+  ol li { margin: 8px 0; }
+  ol li::marker { font-weight: 700; color: var(--deep); }
+
+  .calls { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .call {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--navy); color: var(--white); border-radius: 14px; padding: 14px 8px;
+  }
+  .call b { display: block; font-size: 16px; opacity: .8; font-weight: 600; }
+  .call em { display: block; font-style: normal; font-size: 20px; font-weight: 700; margin-top: 2px; }
+
+  details { background: var(--white); border-radius: 14px; padding: 0 18px; }
+  details + details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 700; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 24px; color: var(--deep); }
+  details[open] summary::after { content: "–"; }
+  details ol { padding-bottom: 14px; }
+  .note { font-size: 16px; color: #3a4a63; margin: 0 0 14px; }
+
+  footer { margin-top: 28px; font-size: 16px; color: #3a4a63; }
+  footer a { color: var(--deep); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="duck.png" alt="">
+    <div>
+      <h1>Palmer Crew Hub</h1>
+      <p>Open what you need. Get back to the job.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tiles">
+    <a class="tile" id="schedule" href="https://calendar.google.com/calendar/">
+      <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+      <div><strong>My schedule</strong><span>Where am I going? Your jobs are on “Palmer – your name.”</span></div>
+    </a>
+
+    <a class="tile cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeH6pZcAwG2lFkaMKLyOq_6DS9Q7omxuE8acePcUkN_nZ3iJw/viewform">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
+      <div><strong>Close out a job</strong><span>Before you leave every job, 2 minutes. Prefer to leave a voicemail? There’s an option for that.</span></div>
+    </a>
+
+    <a class="tile" href="https://docs.google.com/spreadsheets/d/1F4M33boeaZjtiYUQId8i1ooo7aiIB5oG6NNuwoR5zlo/htmlview">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <div><strong>Price menu</strong><span>What do I charge? Find the job, check the last column.</span></div>
+    </a>
+
+    <a class="tile" href="https://docs.google.com/document/d/117ZQEyczbPnyDzC6Q8608ew21CyP06c1ruQ3UC8suaQ/mobilebasic">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+      <div><strong>Field handbook</strong><span>How do I do it? Tap a topic or search.</span></div>
+    </a>
+
+    <a class="tile" href="https://docs.google.com/document/d/117ZQEyczbPnyDzC6Q8608ew21CyP06c1ruQ3UC8suaQ/mobilebasic#h.h0u8cw9egsvq">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+      <div><strong>Safety and limits</strong><span>Read before anything you’re unsure about.</span></div>
+    </a>
+  </div>
+
+  <h2>Your day, in 4 steps</h2>
+  <div class="card">
+    <ol>
+      <li><b>Night before:</b> check your schedule.</li>
+      <li><b>On site:</b> use the price menu.</li>
+      <li><b>Running long:</b> call before you go over.</li>
+      <li><b>Leaving:</b> close out the job and text photos to the office.</li>
+    </ol>
+  </div>
+
+  <h2>Need help? Call the office</h2>
+  <div class="calls">
+    <a class="call" href="tel:+18452794414"><b>New York</b><em>845-279-4414</em></a>
+    <a class="call" href="tel:+18436316255"><b>South Carolina</b><em>843-631-6255</em></a>
+  </div>
+
+  <h2>Set up your phone (once)</h2>
+  <details>
+    <summary>Put this page on your home screen</summary>
+    <ol>
+      <li><b>iPhone, Safari:</b> tap Share, then Add to Home Screen, then Add.</li>
+      <li><b>iPhone, Chrome:</b> tap the share icon in the address bar, then Add to Home Screen.</li>
+      <li><b>Android, Chrome:</b> tap ⋮, then Add to Home screen, then Add.</li>
+    </ol>
+  </details>
+  <details>
+    <summary>Get your schedule on your calendar</summary>
+    <ol>
+      <li>Open the email from the office that shares “Palmer – your name” and tap <b>Add this calendar</b>.</li>
+      <li><b>Android:</b> it shows up in Google Calendar.</li>
+      <li><b>iPhone:</b> install the free Google Calendar app and sign in with the same Gmail.</li>
+    </ol>
+    <p class="note">Your jobs update on their own. If something changes after hours, the office will call you.</p>
+  </details>
+
+  <footer>
+    Handbook doesn’t match the field? Tell Darren.<br>
+    <a href="https://docs.google.com/document/d/117ZQEyczbPnyDzC6Q8608ew21CyP06c1ruQ3UC8suaQ/mobilebasic#h.8faicaf49riy">Full job procedures →</a>
+  </footer>
+</main>
+<script>
+  // Open the Google Calendar app directly instead of the calendar website, which asks phones to sign in.
+  (function () {
+    var a = document.getElementById('schedule');
+    var web = 'https://calendar.google.com/calendar/';
+    var ua = navigator.userAgent;
+    if (/Android/i.test(ua)) {
+      a.href = 'intent://calendar.google.com/calendar/#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    } else if (/iPhone|iPad|iPod/i.test(ua)) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var start = Date.now();
+        window.location.href = 'googlecalendar://';
+        setTimeout(function () {
+          if (!document.hidden && Date.now() - start < 2500) window.location.href = web;
+        }, 1500);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
